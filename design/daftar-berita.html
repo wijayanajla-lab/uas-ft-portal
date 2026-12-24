@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Berita — Fakultas Teknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-container selection:text-on-accent-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- STICKY NAVBAR (Active: Berita) -->
+    <header class="sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant/60 shadow-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex items-center justify-between h-20 gap-4">
+          <a href="../beranda-fakultas-teknik/BerandaFakultasTeknik.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary leading-tight">Fakultas Teknik</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant leading-tight">Portal Akademik</span>
+            </div>
+          </a>
+
+          <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-5 xl:gap-6">
+            <a href="../beranda-fakultas-teknik/BerandaFakultasTeknik.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Beranda</span></a>
+            <a href="../visi-misi/VisiMisi.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Profil</span></a>
+            <a href="../daftar-program-studi/DaftarProgramStudi.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Program Studi</span></a>
+            <a href="#daftar-berita" class="font-label text-label-lg text-primary border-b-2 border-accent py-1 whitespace-nowrap"><span data-design-text-token="label-lg">Berita</span></a>
+            <a href="../daftar-pengumuman/DaftarPengumuman.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Pengumuman</span></a>
+            <a href="../fasilitas/Fasilitas.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Fasilitas</span></a>
+            <a href="../direktori-laboratorium/DirektoriLaboratorium.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Laboratorium</span></a>
+            <a href="../jadwal-pinjam-laboratorium/JadwalPinjamLaboratorium.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Jadwal Lab</span></a>
+          </nav>
+
+          <div class="lg:hidden">
+            <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu-drawer" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-lowest text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change">
+              <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </div>
+
+        <nav id="mobile-menu-drawer" aria-label="Navigasi Seluler" hidden class="lg:hidden pb-4 pt-2 border-t border-outline-variant/50">
+          <div class="flex flex-col gap-1">
+            <a href="../beranda-fakultas-teknik/BerandaFakultasTeknik.html" class="px-3 py-2.5 rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Beranda</span></a>
+            <a href="../visi-misi/VisiMisi.html" class="px-3 py-2.5 rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Profil</span></a>
+            <a href="../daftar-program-studi/DaftarProgramStudi.html" class="px-3 py-2.5 rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Program Studi</span></a>
+            <a href="#daftar-berita" class="px-3 py-2.5 rounded-sm bg-primary-container text-primary font-label text-label-lg"><span data-design-text-token="label-lg">Berita</span></a>
+            <a href="../daftar-pengumuman/DaftarPengumuman.html" class="px-3 py-2.5 rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Pengumuman</span></a>
+            <a href="../fasilitas/Fasilitas.html" class="px-3 py-2.5 rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Fasilitas</span></a>
+            <a href="../direktori-laboratorium/DirektoriLaboratorium.html" class="px-3 py-2.5 rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Laboratorium</span></a>
+            <a href="../jadwal-pinjam-laboratorium/JadwalPinjamLaboratorium.html" class="px-3 py-2.5 rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Jadwal Lab</span></a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="daftar-berita" class="flex-1">
+      <!-- PAGE HEADER -->
+      <section class="bg-primary text-on-primary py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-4">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-primary-80">
+            <a href="../beranda-fakultas-teknik/BerandaFakultasTeknik.html" class="font-label text-label-md hover:text-on-primary transition-colors"><span data-design-text-token="label-md">Beranda</span></a>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent">Berita</span>
+          </nav>
+          <div class="flex flex-col gap-3 max-w-3xl">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">Daftar Berita</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-primary-90 text-pretty">
+              Liputan prestasi mahasiswa, inovasi riset dosen, dan kegiatan akademik terkini di lingkungan Fakultas Teknik.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWS LIST -->
+      <section class="py-12 lg:py-section bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-8">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- News 1 -->
+            <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col justify-between h-full">
+              <div class="flex flex-col">
+                <div class="aspect-video w-full bg-surface-container-low overflow-hidden">
+                  <img src="../../images/news_robotics.jpg" alt="Tim robotika Fakultas Teknik" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-md"><span data-design-text-token="label-md">Prestasi</span></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">18 Des 2026</span>
+                  </div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary text-balance">Tim Robotika Raih Juara Umum Kontes Nasional 2026</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Inovasi navigasi otonom berbasis visi komputer mengantarkan mahasiswa Teknik Elektro dan Informatika meraih medali emas.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/40">
+                <a href="../detail-berita/DetailBerita.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-accent-text transition-colors">
+                  <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- News 2 -->
+            <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col justify-between h-full">
+              <div class="flex flex-col">
+                <div class="aspect-video w-full bg-surface-container-low overflow-hidden">
+                  <img src="../../images/news_green_campus.jpg" alt="Sistem Mikrogrid Surya Gedung Terpadu" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Kampus</span></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">14 Des 2026</span>
+                  </div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary text-balance">Peresmian Sistem Mikrogrid Surya Gedung Terpadu</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Pembangkit surya berkapasitas 120 kWp kini memasok energi bersih untuk seluruh laboratorium penelitian di lantai dasar.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/40">
+                <a href="../detail-berita/DetailBerita.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-accent-text transition-colors">
+                  <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- News 3 -->
+            <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col justify-between h-full">
+              <div class="flex flex-col">
+                <div class="aspect-video w-full bg-surface-container-low overflow-hidden">
+                  <img src="../../images/news_civil_bridge.jpg" alt="Riset Jembatan Tahan Gempa" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Riset</span></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">09 Des 2026</span>
+                  </div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary text-balance">Kolaborasi Riset Jembatan Tahan Gempa dengan Industri</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Departemen Teknik Sipil mengembangkan material komposit baja ringan untuk infrastruktur wilayah rawan seismik.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/40">
+                <a href="../detail-berita/DetailBerita.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-accent-text transition-colors">
+                  <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- News 4 -->
+            <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col justify-between h-full">
+              <div class="flex flex-col">
+                <div class="aspect-video w-full bg-surface-container-low overflow-hidden">
+                  <img src="../../images/lab_ai_computing.jpg" alt="Klaster Komputasi AI" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Riset</span></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">04 Des 2026</span>
+                  </div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary text-balance">Peningkatan Kapasitas Klaster GPU untuk Riset AI</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Fakultas Teknik menambah empat node server komputasi tinggi untuk mendukung proyek pemodelan bahasa Indonesia.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/40">
+                <a href="../detail-berita/DetailBerita.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-accent-text transition-colors">
+                  <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- News 5 -->
+            <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col justify-between h-full">
+              <div class="flex flex-col">
+                <div class="aspect-video w-full bg-surface-container-low overflow-hidden">
+                  <img src="../../images/facility_auditorium.jpg" alt="Seminar Nasional Rekayasa" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Kampus</span></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">28 Nov 2026</span>
+                  </div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary text-balance">Simposium Nasional Teknologi Manufaktur &amp; Energi</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Lebih dari 300 peneliti dan praktisi industri hadir membahas transisi energi dan otomasi manufaktur di Auditorium Utama.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/40">
+                <a href="../detail-berita/DetailBerita.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-accent-text transition-colors">
+                  <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- News 6 -->
+            <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col justify-between h-full">
+              <div class="flex flex-col">
+                <div class="aspect-video w-full bg-surface-container-low overflow-hidden">
+                  <img src="../../images/facility_makerspace.jpg" alt="Pameran Purwarupa Mahasiswa" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-md"><span data-design-text-token="label-md">Prestasi</span></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">20 Nov 2026</span>
+                  </div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary text-balance">Pameran Karya Purwarupa Inovasi Mahasiswa 2026</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Sebanyak 42 tim lintas jurusan menampilkan alat kesehatan, drone pemetaan, dan sensor kualitas udara karya sendiri.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/40">
+                <a href="../detail-berita/DetailBerita.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-accent-text transition-colors">
+                  <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Navigasi Halaman Berita" class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Halaman 1 dari 3</span>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button type="button" disabled class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-md bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg opacity-50 cursor-not-allowed">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+                <span data-design-text-token="label-lg">Sebelumnya</span>
+              </button>
+              <button type="button" aria-current="page" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary font-label text-label-lg tabular-nums shadow-sm"><span data-design-text-token="label-lg">1</span></button>
+              <button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-lowest text-primary border border-outline-variant hover:bg-primary-container font-label text-label-lg tabular-nums"><span data-design-text-token="label-lg">2</span></button>
+              <button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-lowest text-primary border border-outline-variant hover:bg-primary-container font-label text-label-lg tabular-nums"><span data-design-text-token="label-lg">3</span></button>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-md bg-surface-container-lowest text-primary border border-outline-variant hover:bg-primary-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">Berikutnya</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </nav>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-primary text-on-primary pt-14 pb-8">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-primary-30">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-accent text-on-accent"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span></span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Fakultas Teknik</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-80">Portal Akademik &amp; Riset</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-90 max-w-sm text-pretty">Jl. Pendidikan No. 1, Kota Contoh</p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Kontak Resmi</h3>
+            <ul class="flex flex-col gap-3">
+              <li class="flex items-center gap-2.5 text-primary-90"><span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">call</span><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">(000) 123-4567</span></li>
+              <li class="flex items-center gap-2.5 text-primary-90"><span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">mail</span><span data-design-text-token="body-sm" class="font-body text-body-sm">humas@ft.universitas.ac.id</span></li>
+              <li class="flex items-center gap-2.5 text-primary-90"><span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">schedule</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Senin – Jumat, 08.00 – 16.00 WIB</span></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3 flex flex-col gap-4">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Tautan Cepat</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="../visi-misi/VisiMisi.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors"><span data-design-text-token="body-sm">Profil &amp; Visi Misi</span></a></li>
+              <li><a href="../daftar-program-studi/DaftarProgramStudi.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors"><span data-design-text-token="body-sm">Program Studi</span></a></li>
+              <li><a href="../direktori-laboratorium/DirektoriLaboratorium.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors"><span data-design-text-token="body-sm">Laboratorium &amp; Fasilitas</span></a></li>
+              <li><a href="../jadwal-pinjam-laboratorium/JadwalPinjamLaboratorium.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors"><span data-design-text-token="body-sm">Jadwal Lab</span></a></li>
+              <li><a href="#daftar-berita" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors"><span data-design-text-token="body-sm">Berita &amp; Pengumuman</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-primary-80">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 Fakultas Teknik. Hak Cipta Dilindungi.</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Dikembangkan untuk Layanan Akademik</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-toggle'), drawer = document.getElementById('mobile-menu-drawer'), icon = document.getElementById('mobile-menu-icon');
+      if (!btn || !drawer || !icon) return;
+      btn.addEventListener('click', function () {
+        var h = drawer.hasAttribute('hidden');
+        if (h) { drawer.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); icon.textContent = 'close'; }
+        else { drawer.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); icon.textContent = 'menu'; }
+      });
+    })();
+  </script>
+</body>
+</html>

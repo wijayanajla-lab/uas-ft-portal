@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Fakultas Teknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-container selection:text-on-accent-container">
+  <div class="min-h-screen flex flex-col justify-between p-4 sm:p-6 lg:p-10">
+
+    <!-- Top Back Link -->
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
+      <a href="../beranda-fakultas-teknik/BerandaFakultasTeknik.html" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-accent-text transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Kembali ke Portal Publik</span>
+      </a>
+      <span data-design-text-token="mono-sm" class="hidden sm:inline-block font-mono text-mono-sm text-on-surface-variant">Sistem Administrasi v2.4</span>
+    </div>
+
+    <!-- Centered Login Card -->
+    <main class="max-w-5xl w-full mx-auto my-8">
+      <div class="bg-surface-container-lowest rounded-lg border border-outline-variant/60 shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Brand Panel -->
+        <div class="lg:col-span-5 bg-primary text-on-primary p-8 lg:p-10 flex flex-col justify-between gap-8">
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-accent text-on-accent shadow-sm">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">engineering</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary leading-tight">Fakultas Teknik</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-80">Portal Administrasi</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary text-balance">Panel Pengelola Laboratorium &amp; Jadwal</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-primary-90 text-pretty">
+                Masuk menggunakan akun staf akademik atau kepala laboratorium untuk mengelola direktori ruang, inventaris peralatan, dan jadwal peminjaman.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-primary-30 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5 text-primary-90">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Akses terbatas untuk pengelola resmi fakultas</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-primary-90">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Bantuan IT: helpdesk@ft.universitas.ac.id</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Login Form -->
+        <div class="lg:col-span-7 p-8 lg:p-10 flex flex-col justify-center gap-6">
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text uppercase">Otentikasi Admin</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Masuk ke Akun Anda</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Masukkan email institusi dan kata sandi untuk melanjutkan ke dashboard.</p>
+          </div>
+
+          <form action="../admin-dashboard/DashboardAdmin.html" method="get" class="flex flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <label for="admin-email" class="font-label text-label-lg text-primary"><span data-design-text-token="label-lg">Email Institusi / NIP</span></label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="admin-email" type="email" required value="admin@ft.universitas.ac.id" placeholder="nama@ft.universitas.ac.id" class="w-full pl-11 pr-4 py-3 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20" />
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="admin-password" class="font-label text-label-lg text-primary"><span data-design-text-token="label-lg">Kata Sandi</span></label>
+                <a href="#lupa-sandi" class="font-label text-label-md text-primary hover:text-accent-text transition-colors"><span data-design-text-token="label-md">Lupa kata sandi?</span></a>
+              </div>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="admin-password" type="password" required value="••••••••••••" placeholder="Masukkan kata sandi" class="w-full pl-11 pr-12 py-3 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20" />
+                <button id="toggle-password" type="button" aria-label="Tampilkan kata sandi" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary p-1">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary/25" />
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ingat perangkat ini</span>
+              </label>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-20 font-label text-label-lg shadow-sm transition-colors">
+              <span data-design-text-token="label-lg">Masuk ke Dashboard</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            </button>
+          </form>
+
+          <div class="p-4 rounded-md bg-primary-container border border-primary/15 flex items-start gap-3">
+            <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Pratinjau prototipe: klik tombol Masuk untuk langsung melihat Dashboard Admin.</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto text-center">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">© 2026 Fakultas Teknik. Sistem Informasi Akademik &amp; Laboratorium.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('toggle-password');
+      var input = document.getElementById('admin-password');
+      var icon = document.getElementById('toggle-password-icon');
+      if (!btn || !input || !icon) return;
+      btn.addEventListener('click', function () {
+        var isPwd = input.getAttribute('type') === 'password';
+        input.setAttribute('type', isPwd ? 'text' : 'password');
+        icon.textContent = isPwd ? 'visibility_off' : 'visibility';
+      });
+    })();
+  </script>
+</body>
+</html>

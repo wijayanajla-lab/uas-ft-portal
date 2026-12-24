@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Pengumuman — Admin Fakultas Teknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-container selection:text-on-accent-container">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- MOBILE TOP BAR -->
+    <header class="lg:hidden sticky top-0 z-50 bg-primary text-on-primary border-b border-primary-30 shadow-sm">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-3">
+        <a href="../admin-dashboard/DashboardAdmin.html" class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">engineering</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary leading-tight">Admin Panel</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary-80 leading-tight">Fakultas Teknik</span>
+          </div>
+        </a>
+        <button id="admin-menu-toggle" type="button" aria-label="Buka menu admin" aria-expanded="false" aria-controls="admin-mobile-drawer" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-20 text-on-primary border border-primary-30">
+          <span id="admin-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="admin-mobile-drawer" aria-label="Navigasi Admin Seluler" hidden class="px-gutter-md pb-4 pt-2 border-t border-primary-30 bg-primary">
+        <div class="flex flex-col gap-1">
+          <a href="../admin-dashboard/DashboardAdmin.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../admin-kelola-laboratorium/KelolaLaboratorium.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Kelola Laboratorium</span>
+          </a>
+          <a href="../admin-kelola-jadwal/KelolaJadwalLab.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Kelola Jadwal Lab</span>
+          </a>
+          <a href="../admin-kelola-berita/KelolaBerita.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-lg">Kelola Berita</span>
+          </a>
+          <a href="#kelola-pengumuman" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-accent text-on-accent font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Kelola Pengumuman</span>
+          </a>
+          <a href="../admin-kelola-program-studi/KelolaProgramStudi.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Kelola Program Studi</span>
+          </a>
+          <a href="../admin-kelola-fasilitas/KelolaFasilitas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-lg">Kelola Fasilitas</span>
+          </a>
+          <a href="../admin-form-profil/FormProfilFakultas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg">Profil Fakultas</span>
+          </a>
+          <a href="../beranda-fakultas-teknik/BerandaFakultasTeknik.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-primary-80 hover:bg-primary-20 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-lg">Portal Publik</span>
+          </a>
+          <a href="../admin-login/LoginAdmin.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-primary-80 hover:bg-primary-20 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Keluar</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 bg-primary text-on-primary flex-col justify-between sticky top-0 h-screen border-r border-primary-30">
+      <div class="p-6 flex flex-col gap-6 overflow-y-auto flex-1">
+        <a href="../admin-dashboard/DashboardAdmin.html" class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-accent text-on-accent shadow-sm">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary leading-tight">Admin Panel</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary-80 leading-tight">Fakultas Teknik</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Admin" class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary-80 uppercase px-3 pb-1">Menu Utama</span>
+          <a href="../admin-dashboard/DashboardAdmin.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../admin-kelola-laboratorium/KelolaLaboratorium.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Kelola Laboratorium</span>
+          </a>
+          <a href="../admin-kelola-jadwal/KelolaJadwalLab.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Kelola Jadwal Lab</span>
+          </a>
+          <a href="../admin-kelola-berita/KelolaBerita.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-lg">Kelola Berita</span>
+          </a>
+          <a href="#kelola-pengumuman" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-accent text-on-accent font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Kelola Pengumuman</span>
+          </a>
+          <a href="../admin-kelola-program-studi/KelolaProgramStudi.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Kelola Program Studi</span>
+          </a>
+          <a href="../admin-kelola-fasilitas/KelolaFasilitas.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-lg">Kelola Fasilitas</span>
+          </a>
+          <a href="../admin-form-profil/FormProfilFakultas.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg">Profil Fakultas</span>
+          </a>
+
+          <div class="my-3 border-t border-primary-30"></div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary-80 uppercase px-3 pb-1">Tautan</span>
+          <a href="../beranda-fakultas-teknik/BerandaFakultasTeknik.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-90 hover:bg-primary-20 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-lg">Portal Publik</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-6 border-t border-primary-30 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-20 text-accent font-label text-label-lg"><span data-design-text-token="label-lg">SA</span></span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary truncate">Staf Akademik FT</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary-80 truncate">admin@ft.universitas.ac.id</span>
+          </div>
+        </div>
+        <a href="../admin-login/LoginAdmin.html" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-primary-20 text-primary-90 hover:bg-primary-30 font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="kelola-pengumuman" class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <div class="bg-surface-container-lowest border-b border-outline-variant/60 px-gutter-md lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md lg:text-headline-lg text-primary">Kelola Pengumuman</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Kelola pengumuman resmi akademik, jadwal laboratorium, beasiswa, dan agenda kemahasiswaan.</p>
+        </div>
+        <a href="../admin-form-pengumuman/FormPengumuman.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-20 font-label text-label-lg shadow-sm transition-colors shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Tambah Pengumuman</span>
+        </a>
+      </div>
+
+      <div class="p-gutter-md lg:p-8 flex flex-col gap-6">
+        <!-- Search & Filter Bar -->
+        <div class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm p-4 lg:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Cari judul atau nomor surat pengumuman..." class="w-full pl-11 pr-4 py-2.5 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20" />
+          </div>
+          <div class="flex items-center gap-3">
+            <select aria-label="Filter Kategori Pengumuman" class="w-full md:w-56 px-3.5 py-2.5 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="">Semua Kategori</option>
+              <option value="Akademik">Akademik</option>
+              <option value="Laboratorium">Laboratorium</option>
+              <option value="Beasiswa">Beasiswa</option>
+              <option value="Kemahasiswaan">Kemahasiswaan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm overflow-hidden">
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant/50">
+                  <th class="px-6 py-3.5 font-label text-label-md text-on-surface-variant uppercase"><span data-design-text-token="label-md">Tanggal</span></th>
+                  <th class="px-6 py-3.5 font-label text-label-md text-on-surface-variant uppercase"><span data-design-text-token="label-md">Nomor Surat</span></th>
+                  <th class="px-6 py-3.5 font-label text-label-md text-on-surface-variant uppercase"><span data-design-text-token="label-md">Judul Pengumuman</span></th>
+                  <th class="px-6 py-3.5 font-label text-label-md text-on-surface-variant uppercase"><span data-design-text-token="label-md">Kategori</span></th>
+                  <th class="px-6 py-3.5 font-label text-label-md text-on-surface-variant uppercase"><span data-design-text-token="label-md">Status</span></th>
+                  <th class="px-6 py-3.5 font-label text-label-md text-on-surface-variant uppercase text-right"><span data-design-text-token="label-md">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/40">
+                <tr>
+                  <td class="px-6 py-4"><span data-design-text-token="body-sm" class="font-body text-body-sm text-primary tabular-nums">19 Des 2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">No. 142/FT/AKD/XII/2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="title-md" class="font-title text-title-md text-primary">Jadwal Pengisian KRS Semester Genap 2026/2027</span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Akademik</span></span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-md"><span data-design-text-token="label-md">Aktif</span></span></td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="../admin-form-pengumuman/FormPengumuman.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-md">Edit</span>
+                      </a>
+                      <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-error/10 text-error border border-error/30 hover:bg-error/15 font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        <span data-design-text-token="label-md">Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4"><span data-design-text-token="body-sm" class="font-body text-body-sm text-primary tabular-nums">16 Des 2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">No. 139/FT/LAB/XII/2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="title-md" class="font-title text-title-md text-primary">Pemeliharaan Berkala Perangkat Laboratorium Teknik Tenaga Listrik</span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Laboratorium</span></span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-md"><span data-design-text-token="label-md">Aktif</span></span></td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="../admin-form-pengumuman/FormPengumuman.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-md">Edit</span>
+                      </a>
+                      <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-error/10 text-error border border-error/30 hover:bg-error/15 font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        <span data-design-text-token="label-md">Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4"><span data-design-text-token="body-sm" class="font-body text-body-sm text-primary tabular-nums">11 Des 2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">No. 135/FT/KMS/XII/2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="title-md" class="font-title text-title-md text-primary">Pembukaan Pendaftaran Beasiswa Riset Tugas Akhir Industri 2027</span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Beasiswa</span></span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-md"><span data-design-text-token="label-md">Aktif</span></span></td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="../admin-form-pengumuman/FormPengumuman.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-md">Edit</span>
+                      </a>
+                      <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-error/10 text-error border border-error/30 hover:bg-error/15 font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        <span data-design-text-token="label-md">Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4"><span data-design-text-token="body-sm" class="font-body text-body-sm text-primary tabular-nums">05 Des 2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">No. 128/FT/AKD/XII/2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="title-md" class="font-title text-title-md text-primary">Batas Akhir Unggah Laporan Akhir Skripsi dan Yudisium Periode I</span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Akademik</span></span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-md"><span data-design-text-token="label-md">Aktif</span></span></td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="../admin-form-pengumuman/FormPengumuman.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-md">Edit</span>
+                      </a>
+                      <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-error/10 text-error border border-error/30 hover:bg-error/15 font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        <span data-design-text-token="label-md">Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4"><span data-design-text-token="body-sm" class="font-body text-body-sm text-primary tabular-nums">29 Nov 2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">No. 121/FT/KMS/XI/2026</span></td>
+                  <td class="px-6 py-4"><span data-design-text-token="title-md" class="font-title text-title-md text-primary">Rekrutmen Asisten Praktikum Laboratorium Semester Genap 2026/2027</span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Kemahasiswaan</span></span></td>
+                  <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-md"><span data-design-text-token="label-md">Aktif</span></span></td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="../admin-form-pengumuman/FormPengumuman.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-md">Edit</span>
+                      </a>
+                      <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-error/10 text-error border border-error/30 hover:bg-error/15 font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        <span data-design-text-token="label-md">Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Stacked Cards -->
+          <div class="md:hidden flex flex-col divide-y divide-outline-variant/40">
+            <article class="p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Jadwal Pengisian KRS Semester Genap 2026/2027</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-md shrink-0"><span data-design-text-token="label-md">Aktif</span></span>
+              </div>
+              <div class="flex items-center justify-between text-on-surface-variant">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">No. 142/FT/AKD/XII/2026</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">19 Des 2026</span>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-outline-variant/30">
+                <a href="../admin-form-pengumuman/FormPengumuman.html" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-surface-container-low text-primary border border-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-md">Edit</span>
+                </a>
+                <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-error/10 text-error border border-error/30 font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-md">Hapus</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Pemeliharaan Berkala Perangkat Laboratorium Teknik Tenaga Listrik</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-md shrink-0"><span data-design-text-token="label-md">Aktif</span></span>
+              </div>
+              <div class="flex items-center justify-between text-on-surface-variant">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">No. 139/FT/LAB/XII/2026</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">16 Des 2026</span>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-outline-variant/30">
+                <a href="../admin-form-pengumuman/FormPengumuman.html" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-surface-container-low text-primary border border-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-md">Edit</span>
+                </a>
+                <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-error/10 text-error border border-error/30 font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-md">Hapus</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('admin-menu-toggle'), drawer = document.getElementById('admin-mobile-drawer'), icon = document.getElementById('admin-menu-icon');
+      if (!btn || !drawer || !icon) return;
+      btn.addEventListener('click', function () {
+        var h = drawer.hasAttribute('hidden');
+        if (h) { drawer.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); icon.textContent = 'close'; }
+        else { drawer.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); icon.textContent = 'menu'; }
+      });
+    })();
+  </script>
+</body>
+</html>
