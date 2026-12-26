@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Pengumuman — Fakultas Teknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+    [x-cloak]{display:none!important;}
+    [hidden] { display: none !important; }
+    *,*::before,*::after{box-sizing:border-box;}
+    html,body{max-width:100%;width:100%;margin:0;}
+    .max-w-7xl{width:100%;max-width:1280px;margin-inline:auto;padding-inline:16px;}
+    @media (min-width:1024px){.max-w-7xl{padding-inline:24px;}}
+    :where(.grid,.flex)>*{min-width:0;}
+    img,video,svg,canvas{max-width:100%;height:auto;}
+    .overflow-x-auto{max-width:100%;width:100%;}
+    .wrap-anywhere{overflow-wrap:anywhere;}
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-container selection:text-on-accent-container">
+  <div class="min-h-screen flex flex-col" x-data="{ mobileOpen: false }">
+
+    <!-- STICKY NAVBAR (Active: Pengumuman) -->
+    <header class="sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant/60 shadow-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex items-center justify-between h-20 gap-4">
+          <a href="index.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded-md bg-primary text-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary leading-tight">Fakultas Teknik</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant leading-tight">Portal Akademik</span>
+            </div>
+          </a>
+
+          <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-5 xl:gap-6">
+            <a href="index.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Beranda</span></a>
+            <a href="visi-misi.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Profil</span></a>
+            <a href="program-studi.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Program Studi</span></a>
+            <a href="berita.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Berita</span></a>
+            <a href="pengumuman.html" class="font-label text-label-lg text-primary border-b-2 border-accent py-1 whitespace-nowrap"><span data-design-text-token="label-lg">Pengumuman</span></a>
+            <a href="fasilitas.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Fasilitas</span></a>
+            <a href="laboratorium.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Laboratorium</span></a>
+            <a href="jadwal-lab.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Jadwal Lab</span></a>
+          </nav>
+
+          <div class="lg:hidden">
+            <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu-drawer" class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded-md bg-surface-container-lowest text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change">
+              <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </div>
+
+        <nav id="mobile-menu-drawer" aria-label="Navigasi Seluler" x-show="mobileOpen" x-cloak @click.outside="mobileOpen = false" class="lg:hidden pb-4 pt-2 border-t border-outline-variant/50">
+          <div class="flex flex-col gap-1">
+            <a href="index.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Beranda</span></a>
+            <a href="visi-misi.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Profil</span></a>
+            <a href="program-studi.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Program Studi</span></a>
+            <a href="berita.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Berita</span></a>
+            <a href="pengumuman.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm bg-primary-container text-primary font-label text-label-lg"><span data-design-text-token="label-lg">Pengumuman</span></a>
+            <a href="fasilitas.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Fasilitas</span></a>
+            <a href="laboratorium.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Laboratorium</span></a>
+            <a href="jadwal-lab.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Jadwal Lab</span></a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="detail-pengumuman" class="flex-1">
+      <!-- PAGE HEADER -->
+      <section class="bg-primary text-on-primary py-10 lg:py-14">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-4">
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-primary-80">
+            <a href="index.html" class="font-label text-label-md hover:text-on-primary transition-colors whitespace-nowrap"><span data-design-text-token="label-md">Beranda</span></a>
+            <span class="material-symbols-outlined text-label-lg whitespace-nowrap" aria-hidden="true">chevron_right</span>
+            <a href="pengumuman.html" class="font-label text-label-md hover:text-on-primary transition-colors whitespace-nowrap"><span data-design-text-token="label-md">Pengumuman</span></a>
+            <span class="material-symbols-outlined text-label-lg whitespace-nowrap" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent whitespace-nowrap">Detail Pengumuman</span>
+          </nav>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-md"><span data-design-text-token="label-md">Akademik</span></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary-90 wrap-anywhere">No. 142/FT/AKD/XII/2026</span>
+            <span class="inline-flex items-center gap-1.5 text-primary-90 font-label text-label-md tabular-nums">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-md">19 Des 2026</span>
+            </span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary max-w-4xl text-balance">Jadwal Pengisian KRS Semester Genap 2026/2027</h1>
+        </div>
+      </section>
+
+      <!-- DETAIL BODY & SIDEBAR -->
+      <section class="py-12 lg:py-section bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Main Announcement -->
+          <article class="lg:col-span-8 bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm p-6 lg:p-8 flex flex-col gap-6">
+            <div class="p-4 rounded-md bg-primary-container border border-primary/20 flex items-start gap-3">
+              <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">info</span>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Ditujukan Kepada Seluruh Mahasiswa Aktif Program Sarjana</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Program Studi Teknik Informatika, Teknik Sipil, Teknik Mesin, dan Teknik Elektro Fakultas Teknik.</span>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              Sehubungan dengan persiapan perkuliahan Semester Genap Tahun Akademik 2026/2027, Bagian Akademik Fakultas Teknik menyampaikan jadwal resmi perwalian dan pengisian Kartu Rencana Studi (KRS) secara daring.
+            </p>
+
+            <div class="flex flex-col gap-3">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Tahapan dan Jadwal Pelaksanaan</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant/50 flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text uppercase">Tahap 1 • Perwalian</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">12 – 16 Januari 2027</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Konsultasi rencana studi dan evaluasi SKS bersama Dosen Pembimbing Akademik.</span>
+                </div>
+                <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant/50 flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text uppercase">Tahap 2 • Pengisian KRS</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">18 – 23 Januari 2027</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pemilihan mata kuliah dan kelas praktikum laboratorium melalui portal SIAKAD.</span>
+                </div>
+                <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant/50 flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text uppercase">Tahap 3 • Revisi KRS</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">25 – 27 Januari 2027</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Masa perubahan mata kuliah atau penyesuaian kuota kelas praktikum.</span>
+                </div>
+                <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant/50 flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text uppercase">Tahap 4 • Awal Kuliah</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">1 Februari 2027</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Perkuliahan dan sesi asistensi awal praktikum dimulai serentak.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Ketentuan Penting</h2>
+              <ul class="flex flex-col gap-3">
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-title-md text-accent-text shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Mahasiswa wajib menyelesaikan administrasi registrasi semester sebelum mengakses menu pengisian KRS.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-title-md text-accent-text shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pengambilan mata kuliah praktikum harus disesuaikan dengan kapasitas jadwal laboratorium masing-masing program studi.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-title-md text-accent-text shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">KRS yang tidak mendapatkan persetujuan dosen wali hingga batas akhir masa revisi akan dinyatakan tidak aktif untuk semester berjalan.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-outline-variant/50 flex flex-wrap items-center justify-between gap-4">
+              <a href="pengumuman.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                <span data-design-text-token="label-lg">Kembali ke Daftar Pengumuman</span>
+              </a>
+              <a href="jadwal-lab.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-20 font-label text-label-lg transition-colors">
+                <span data-design-text-token="label-lg">Cek Jadwal Laboratorium</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Sidebar -->
+          <aside class="lg:col-span-4 flex flex-col gap-6">
+            <div class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant/50">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Layanan Akademik</h2>
+                <span class="material-symbols-outlined text-title-lg text-accent-text" aria-hidden="true">support_agent</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Apabila terdapat kendala teknis pada portal akademik atau jadwal praktikum, silakan hubungi loket layanan akademik Fakultas Teknik.</p>
+              <div class="flex flex-col gap-2.5 pt-1">
+                <div class="flex items-center gap-2.5 text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Gedung Dekanat Lantai 1</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">mail</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm wrap-anywhere">akademik@ft.universitas.ac.id</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Senin – Jumat, 08.00 – 16.00 WIB</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm p-6 flex flex-col gap-4">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary pb-3 border-b border-outline-variant/50">Pengumuman Lainnya</h2>
+              <div class="flex flex-col gap-4">
+                <a href="detail-pengumuman.html" class="flex flex-col gap-1 pb-3 border-b border-outline-variant/40 group">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text tabular-nums">16 Des 2026 • Laboratorium</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary group-hover:text-accent-text transition-colors text-pretty">Pemeliharaan Berkala Perangkat Laboratorium Teknik Tenaga Listrik</span>
+                </a>
+                <a href="detail-pengumuman.html" class="flex flex-col gap-1 pb-3 border-b border-outline-variant/40 group">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text tabular-nums">11 Des 2026 • Beasiswa</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary group-hover:text-accent-text transition-colors text-pretty">Pembukaan Pendaftaran Beasiswa Riset Tugas Akhir Industri 2027</span>
+                </a>
+                <a href="detail-pengumuman.html" class="flex flex-col gap-1 group">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text tabular-nums">05 Des 2026 • Akademik</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary group-hover:text-accent-text transition-colors text-pretty">Batas Akhir Unggah Laporan Akhir Skripsi dan Yudisium Periode I</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-primary text-on-primary pt-14 pb-8">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-primary-30">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded-md bg-accent text-on-accent"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span></span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Fakultas Teknik</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-80">Portal Akademik &amp; Riset</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-90 max-w-sm text-pretty">Jl. Pendidikan No. 1, Kota Contoh</p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Kontak Resmi</h3>
+            <ul class="flex flex-col gap-3">
+              <li class="flex items-center gap-2.5 text-primary-90"><span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">call</span><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">(000) 123-4567</span></li>
+              <li class="flex items-center gap-2.5 text-primary-90"><span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">mail</span><span data-design-text-token="body-sm" class="font-body text-body-sm wrap-anywhere">humas@ft.universitas.ac.id</span></li>
+              <li class="flex items-center gap-2.5 text-primary-90"><span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">schedule</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Senin – Jumat, 08.00 – 16.00 WIB</span></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3 flex flex-col gap-4">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Tautan Cepat</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="visi-misi.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Profil &amp; Visi Misi</span></a></li>
+              <li><a href="program-studi.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Program Studi</span></a></li>
+              <li><a href="laboratorium.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Laboratorium &amp; Fasilitas</span></a></li>
+              <li><a href="jadwal-lab.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Jadwal Lab</span></a></li>
+              <li><a href="berita.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Berita &amp; Pengumuman</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-primary-80">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 Fakultas Teknik. Hak Cipta Dilindungi.</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Dikembangkan untuk Layanan Akademik</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direktori Laboratorium — Fakultas Teknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <style>
+    .material-symbols-outlined { display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+    [x-cloak]{display:none!important;}
+    *,*::before,*::after{box-sizing:border-box;}
+    html,body{max-width:100%;width:100%;margin:0;}
+    .max-w-7xl{width:100%;max-width:1280px;margin-inline:auto;padding-inline:16px;}
+    @media (min-width:1024px){.max-w-7xl{padding-inline:24px;}}
+    :where(.grid,.flex)>*{min-width:0;}
+    img,video,svg,canvas{max-width:100%;height:auto;}
+    .overflow-x-auto{max-width:100%;width:100%;}
+    .wrap-anywhere{overflow-wrap:anywhere;}
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-container selection:text-on-accent-container">
+  <div class="min-h-screen flex flex-col" x-data="{ mobileOpen: false }">
+    <header class="sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant/60 shadow-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex items-center justify-between h-20 gap-4">
+          <a href="index.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-primary leading-tight">Fakultas Teknik</span>
+              <span class="font-label text-label-md text-on-surface-variant leading-tight">Portal Akademik</span>
+            </div>
+          </a>
+          <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-5 xl:gap-6">
+            <a href="index.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Beranda</span></a>
+            <a href="visi-misi.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Profil</span></a>
+            <a href="program-studi.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Program Studi</span></a>
+            <a href="berita.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Berita</span></a>
+            <a href="pengumuman.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Pengumuman</span></a>
+            <a href="fasilitas.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Fasilitas</span></a>
+            <a href="laboratorium.html" class="font-label text-label-lg text-primary border-b-2 border-accent py-1 whitespace-nowrap"><span data-design-text-token="label-lg">Laboratorium</span></a>
+            <a href="jadwal-lab.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-lg">Jadwal Lab</span></a>
+          </nav>
+          <div class="lg:hidden">
+            <button type="button" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen.toString()" aria-controls="mobile-menu-drawer" :aria-label="mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'" class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded-md bg-surface-container-lowest text-primary border border-outline-variant hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true" x-text="mobileOpen ? 'close' : 'menu'">menu</span>
+            </button>
+          </div>
+        </div>
+        <nav id="mobile-menu-drawer" aria-label="Navigasi Seluler" x-show="mobileOpen" x-cloak @click.outside="mobileOpen = false" class="lg:hidden pb-4 pt-2 border-t border-outline-variant/50">
+          <div class="flex flex-col gap-1">
+            <a href="index.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Beranda</span></a>
+            <a href="visi-misi.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Profil</span></a>
+            <a href="program-studi.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Program Studi</span></a>
+            <a href="berita.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Berita</span></a>
+            <a href="pengumuman.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Pengumuman</span></a>
+            <a href="fasilitas.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Fasilitas</span></a>
+            <a href="laboratorium.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm bg-primary-container text-primary font-label text-label-lg"><span data-design-text-token="label-lg">Laboratorium</span></a>
+            <a href="jadwal-lab.html" class="px-3 py-3 min-h-[44px] flex items-center rounded-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg"><span data-design-text-token="label-lg">Jadwal Lab</span></a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="direktori-lab" class="flex-1" x-data="labDirectory()">
+      <section class="bg-primary text-on-primary py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-4">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-primary-80 flex-wrap">
+            <a href="index.html" class="font-label text-label-md hover:text-on-primary transition-colors whitespace-nowrap"><span data-design-text-token="label-md">Beranda</span></a>
+            <span class="material-symbols-outlined text-label-lg whitespace-nowrap" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent whitespace-nowrap">Direktori Laboratorium</span>
+          </nav>
+          <div class="flex flex-col gap-3 max-w-3xl">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">Direktori Laboratorium</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-primary-90 text-pretty">Jelajahi fasilitas praktikum, pusat pengujian material, dan laboratorium riset terpadu di seluruh program studi Fakultas Teknik.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-10 lg:py-14 bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-8">
+          <div class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm p-5 lg:p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+              <div class="lg:col-span-6 flex flex-col gap-1.5">
+                <label for="lab-search" class="font-label text-label-lg text-primary"><span data-design-text-token="label-lg">Cari Laboratorium</span></label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="lab-search" type="search" x-model="search" placeholder="Ketik nama laboratorium..." class="w-full min-h-[44px] pl-11 pr-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:outline-none">
+                </div>
+              </div>
+              <div class="lg:col-span-4 flex flex-col gap-1.5">
+                <label for="prodi-filter" class="font-label text-label-lg text-primary"><span data-design-text-token="label-lg">Program Studi</span></label>
+                <select id="prodi-filter" x-model="prodi" class="w-full min-h-[44px] px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:outline-none">
+                  <option value="all">Semua Program Studi</option>
+                  <option value="Teknik Informatika">Teknik Informatika</option>
+                  <option value="Teknik Sipil">Teknik Sipil</option>
+                  <option value="Teknik Mesin">Teknik Mesin</option>
+                  <option value="Teknik Elektro">Teknik Elektro</option>
+                </select>
+              </div>
+              <div class="lg:col-span-2 flex items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0">
+                <button type="button" @click="reset()" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-md bg-surface-container-low text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change w-full lg:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+                  <span data-design-text-token="label-lg">Reset</span>
+                </button>
+              </div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-outline-variant/40 flex flex-wrap items-center justify-between gap-2">
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" x-text="`Menampilkan ${filteredLabs.length} dari ${labs.length} laboratorium`"></p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text">Tahun Akademik 2026/2027</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch" x-show="filteredLabs.length > 0">
+            <template x-for="lab in filteredLabs" :key="lab.id">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm hover:shadow-md transition-shadow duration-state-change overflow-hidden flex flex-col justify-between h-full">
+                <div class="flex flex-col">
+                  <div class="aspect-video w-full bg-surface-container-low overflow-hidden">
+                    <img :src="lab.image" :alt="lab.alt" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-surface-container-low')">
+                  </div>
+                  <div class="p-6 flex flex-col gap-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" :class="`inline-flex items-center px-3 py-1 rounded-full font-label text-label-md ${lab.badgeClass}`">
+                        <span data-design-text-token="label-md" x-text="lab.prodi"></span>
+                      </span>
+                    </div>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary text-balance" x-text="lab.name"></h2>
+                    <div class="flex flex-col gap-2 pt-1 text-on-surface-variant">
+                      <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">person</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm" x-text="lab.head"></span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">location_on</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm" x-text="lab.location"></span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">groups</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums" x-text="`Kapasitas: ${lab.capacity}`"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/40">
+                  <a :href="`detail-laboratorium.html?lab=${lab.id}`" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-primary text-on-primary shadow-sm hover:bg-primary-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+            </template>
+          </div>
+
+          <div x-show="filteredLabs.length === 0" x-cloak class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-sm p-10 lg:p-14 text-center flex flex-col items-center gap-4">
+            <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-low text-primary">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">search_off</span>
+            </span>
+            <div class="flex flex-col gap-1.5 max-w-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Laboratorium Tidak Ditemukan</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Tidak ada laboratorium yang sesuai dengan kata kunci atau program studi yang Anda pilih.</p>
+            </div>
+            <button type="button" @click="reset()" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-md bg-accent text-on-accent shadow-sm hover:opacity-95 font-label text-label-lg transition-opacity duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Tampilkan Semua Laboratorium</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-primary text-on-primary pt-14 pb-8">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-primary-30">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-accent text-on-accent"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span></span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Fakultas Teknik</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-80">Portal Akademik &amp; Riset</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-90 max-w-sm text-pretty">Jl. Pendidikan No. 1, Kota Contoh</p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Kontak Resmi</h3>
+            <ul class="flex flex-col gap-3">
+              <li class="flex items-center gap-2.5 text-primary-90"><span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">call</span><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">(000) 123-4567</span></li>
+              <li class="flex items-center gap-2.5 text-primary-90"><span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">mail</span><span data-design-text-token="body-sm" class="font-body text-body-sm wrap-anywhere">humas@ft.universitas.ac.id</span></li>
+              <li class="flex items-center gap-2.5 text-primary-90"><span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">schedule</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Senin – Jumat, 08.00 – 16.00 WIB</span></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3 flex flex-col gap-4">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Tautan Cepat</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="visi-misi.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors duration-state-change inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Profil &amp; Visi Misi</span></a></li>
+              <li><a href="program-studi.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors duration-state-change inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Program Studi</span></a></li>
+              <li><a href="laboratorium.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors duration-state-change inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Laboratorium &amp; Fasilitas</span></a></li>
+              <li><a href="jadwal-lab.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors duration-state-change inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Jadwal Lab</span></a></li>
+              <li><a href="pengumuman.html" class="font-body text-body-sm text-primary-90 hover:text-accent transition-colors duration-state-change inline-flex items-center min-h-[44px]"><span data-design-text-token="body-sm">Berita &amp; Pengumuman</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-primary-80">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 Fakultas Teknik. Hak Cipta Dilindungi.</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Dikembangkan untuk Layanan Akademik</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    function labDirectory() {
+      return {
+        search: '',
+        prodi: 'all',
+        labs: window.SITE_DATA.laboratories,
+        get filteredLabs() {
+          const q = this.search.trim().toLowerCase();
+          return this.labs.filter(l => {
+            const matchName = !q || l.name.toLowerCase().includes(q);
+            const matchProdi = this.prodi === 'all' || l.prodi === this.prodi;
+            return matchName && matchProdi;
+          });
+        },
+        reset() { this.search = ''; this.prodi = 'all'; }
+      }
+    }
+  </script>
+</body>
+</html>
